@@ -1,0 +1,134 @@
+---
+import Isotype from './Isotype.astro';
+import { footerCols, office } from '../data/nav';
+const brands = [
+  { t: 'EIE eiendomsmegling', d: 'Selge eller kjøpe bolig? Vi er de lokale ekspertene som kjenner menneskene og markedet' },
+  { t: 'EIE nybygg', d: 'Premium rådgivning enten du skal selge eller kjøpe nybygg' },
+  { t: 'EIE næringsmegling', d: 'Spisskompetanse i forbindelse med kjøp og salg av næringseiendom' },
+  { t: 'EIE advokat', d: 'Våre advokater har spisskompetanse på eiendomsrett' },
+];
+---
+<section class="konsern s-medium">
+  <div class="wrap">
+    <div class="konsern__head">
+      <span class="overline"><Isotype />EIE konsernet</span>
+      <p class="h3">Premium rådgivning innenfor eiendom, nybygg, næringsmegling og advokattjenester</p>
+    </div>
+    <ul class="konsern__grid">
+      {brands.map((b) => (
+        <li>
+          <a class="kcard">
+            <Isotype class="kcard__mark" />
+            <strong>{b.t}</strong>
+            <span>{b.d}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<footer class="ftr s-dark">
+  <div class="wrap ftr__top">
+    <div class="ftr__news">
+      <a href="/" class="ftr__brand" aria-label="Til forsiden">
+        <Isotype />
+        <span>EIE eiendomsmegling<br /><em>{office.short}</em></span>
+      </a>
+      <ul class="ftr__office">
+        <li>{office.street}, {office.zip}</li>
+        <li><a href={office.phoneHref}>{office.phone}</a> · <a href={`mailto:${office.email}`}>{office.email}</a></li>
+        <li class="ftr__social"><a>Facebook</a><a>Instagram</a></li>
+      </ul>
+      <p class="ftr__ntitle">Nyhetsbrev</p>
+      <p class="muted">Hold deg oppdatert gjennom vårt nyhetsbrev</p>
+      <form class="news" novalidate>
+        <label class="sr-only" for="nl">E-post</label>
+        <input id="nl" type="email" placeholder="Din e-postadresse" required />
+        <button type="submit" aria-label="Meld deg på">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+        </button>
+      </form>
+      <label class="check check--dark"><input type="checkbox" required /> <span>Jeg godtar vilkår for oppbevaring og behandling av <a>persondata</a>.</span></label>
+      <p class="news__msg" aria-live="polite"></p>
+    </div>
+    <div class="ftr__cols">
+      {footerCols.map((c) => (
+        <div>
+          <p class="ftr__ct">{c.title}</p>
+          <ul>{c.links.map((l) => <li><a>{l}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <div class="wrap ftr__bottom-in">
+      <span>© 2026 EIE Franchise AS · Hegdehaugen Eiendomsmegling AS</span>
+      <span class="ftr__legal"><a>Åpenhetsloven</a><a>Personvernerklæring</a><a>Cookie-innstillinger</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .konsern { padding-block: clamp(64px, 8vw, 110px); }
+  .konsern__head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; margin-bottom: 48px; }
+  .konsern__head .h3 { max-width: 26ch; }
+  .konsern__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
+  .kcard { display: grid; gap: 10px; align-content: start; padding: 32px 28px 40px; height: 100%; background: var(--medium); font-size: 15px; color: var(--muted-dark); transition: background .4s var(--ease); position: relative; }
+  .kcard strong { font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); }
+  .kcard__mark { width: 26px; height: 24px; color: var(--white); margin-bottom: 18px; transition: transform .6s var(--ease), color .3s; }
+  .kcard:hover { background: var(--dark); }
+  .kcard:hover .kcard__mark { transform: scaleX(-1); color: var(--rose); }
+
+  .ftr { position: relative; overflow: hidden; }
+  .ftr__top { display: grid; grid-template-columns: 1.1fr 2fr; gap: 64px; padding-block: 88px 72px; position: relative; z-index: 1; }
+  .ftr__brand { display: flex; gap: 14px; align-items: center; margin-bottom: 28px; font-size: 15px; line-height: 1.3; }
+  .ftr__brand svg { width: 34px; height: 32px; }
+  .ftr__brand em { font-style: normal; color: var(--rose); }
+  .ftr__ntitle { font-family: var(--serif); font-size: 28px; margin: 0 0 4px; }
+  .news { display: flex; margin: 24px 0 16px; border-bottom: 1px solid rgba(255,255,255,.35); transition: border-color .3s; }
+  .news:focus-within { border-color: var(--rose); }
+  .news input { flex: 1; height: 54px; background: none; border: 0; color: var(--white); outline: none; font-size: 16px; }
+  .news input::placeholder { color: #8b9096; }
+  .news button { width: 54px; display: grid; place-items: center; color: var(--rose); transition: transform .4s var(--ease); }
+  .news button:hover { transform: translateX(4px); }
+  .news button svg { width: 22px; height: 22px; }
+  .check--dark { color: var(--muted-dark); font-size: 14px; }
+  .check--dark input { accent-color: var(--rose); }
+  .news__msg { font-size: 14px; color: var(--rose); min-height: 20px; margin: 10px 0 0; }
+  .ftr__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .ftr__ct { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--rose); margin: 0 0 16px; }
+  .ftr__cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15px; color: #c9cbce; }
+  .ftr__cols a { transition: color .3s; }
+  .ftr__cols a:hover { color: var(--white); }
+  .ftr__office { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 6px; font-size: 15px; color: #c9cbce; }
+  .ftr__office a[href] { color: var(--white); transition: color .3s; } .ftr__office a[href]:hover { color: var(--rose); }
+  .ftr__social { display: flex; gap: 18px; margin-top: 6px; }
+  .ftr__bottom { border-top: 1px solid var(--line-dark); font-size: 13px; color: var(--muted-dark); position: relative; z-index: 1; }
+  .ftr__bottom-in { display: flex; justify-content: space-between; gap: 20px; padding-block: 24px; flex-wrap: wrap; }
+  .ftr__legal { display: flex; gap: 24px; text-transform: uppercase; letter-spacing: .08em; }
+  
+  @media (max-width: 1100px) {
+    .ftr__top { grid-template-columns: 1fr; }
+    .ftr__cols { grid-template-columns: repeat(2, 1fr); }
+    .konsern__grid { grid-template-columns: 1fr 1fr; }
+    .konsern__head { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (max-width: 620px) {
+    .ftr__cols { grid-template-columns: 1fr 1fr; }
+    .konsern__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('.news')!;
+  const msg = document.querySelector<HTMLElement>('.news__msg')!;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = f.querySelector('input')!;
+    const ok = /^\S+@\S+\.\S+$/.test(inp.value);
+    const chk = document.querySelector<HTMLInputElement>('.check--dark input')!;
+    msg.textContent = !ok ? 'Skriv inn en gyldig e-postadresse.' : !chk.checked ? 'Du må godta vilkårene for å melde deg på.' : 'Takk! Du er nå påmeldt nyhetsbrevet.';
+    if (ok && chk.checked) inp.value = '';
+  });
+</script>

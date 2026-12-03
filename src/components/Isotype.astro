@@ -1,0 +1,9 @@
+---
+// EIE isotype (the mirrored E), taken from the original site's logo SVG.
+// Spreads remaining props so parent scoped styles (data-astro-cid-*) apply.
+const { class: cls = '', title, ...rest } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 38 35" xmlns="http://www.w3.org/2000/svg" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} {...rest}>
+  {title && <title>{title}</title>}
+  <path fill="currentColor" d="M0 0h37.8v4.6H21.4v10.1h11.4v4.4H21.4v11.1h16.4V35H0v-4.8h16.4V19.1H5v-4.4h11.4V4.6H0V0Z" />
+</svg>

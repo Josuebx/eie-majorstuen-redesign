@@ -1,0 +1,454 @@
+---
+import Base from '../layouts/Base.astro';
+import Isotype from '../components/Isotype.astro';
+import { office } from '../data/nav';
+import team from '../data/team.json';
+
+const arrow = `<svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg>`;
+
+const process = [
+  { t: 'Verdivurdering og befaring', d: 'Vi kommer hjem til deg, ser på boligen og gir deg en kvalifisert boligverdi. Samtidig legger vi en plan for salget sammen med deg.', tag: 'Uke 1' },
+  { t: 'E-takst og dokumentasjon', d: 'Tilstandsrapport, egenerklæring og nødvendig dokumentasjon innhentes, slik at kjøperne kan by med trygghet.', tag: 'Uke 1–2' },
+  { t: 'Klargjøring og styling', d: 'Små grep gjør stor forskjell. Vi gir konkrete råd om rydding, vask og styling før fotografering.', tag: 'Uke 2' },
+  { t: 'Foto og markedsføring', d: 'Profesjonell fotografering og EIE look digital markedsføring som når de riktige kjøperne – der de faktisk er.', tag: 'Uke 2–3' },
+  { t: 'Visning og budrunde', d: 'Vi gjennomfører visningene, følger opp interessenter og leder budrunden – med deg tett på hele veien.', tag: 'Uke 3–4' },
+  { t: 'Kontrakt og overtakelse', d: 'Vi håndterer kontrakt, oppgjør og overtakelse, slik at alt går trygt og ryddig for seg.', tag: 'Avslutning' },
+];
+
+const value = [
+  { k: 'Verdivurdering', d: 'Få kvalifisert boligverdi. Vi kommer på befaring og tilbyr verdivurdering i forbindelse med boligsalg.' },
+  { k: 'E-takst', d: 'Tilstandsrapport som gir kjøperne trygghet og deg et bedre grunnlag for salget.' },
+  { k: 'Meglerbooking', d: 'Finn ledig tid og book en av våre meglere direkte – helt uforpliktende.', href: office.booking },
+  { k: 'Verdiovervåkning', d: 'Følg med på verdien av boligen din over tid, og vit når det er riktig å selge.' },
+];
+
+const prep = [
+  { img: '/img/photo/klargjoring.webp', t: 'Rydd og vask', d: 'Et rent og ryddig hjem gir kjøperne rom til å se seg selv i boligen.' },
+  { img: '/img/photo/bad.webp', t: 'Lys og luft', d: 'Slipp inn dagslyset, og la rommene få puste før fotografering og visning.' },
+  { img: '/img/photo/hage.webp', t: 'Førsteinntrykket', d: 'Inngangsparti, hage og fellesarealer er det første kjøperne møter.' },
+];
+
+const faq = [
+  { q: 'Hva koster det å selge bolig med EIE?', a: 'Prisen avhenger av boligen og hvilke tjenester du ønsker. Vi gir deg et konkret tilbud etter befaring, og du finner også prislisten for EIE eiendomsmegling på eie.no.' },
+  { q: 'Hvor lang tid tar et boligsalg?', a: 'Fra befaring til boligen er solgt går det normalt noen uker, avhengig av markedet, dokumentasjon og når du ønsker å legge ut boligen.' },
+  { q: 'Er verdivurderingen uforpliktende?', a: 'Ja. Verdivurderingen er uforpliktende, og en god anledning til å bli kjent med megleren og hvordan vi jobber.' },
+  { q: 'Må jeg ha e-takst før salg?', a: 'En tilstandsrapport gir kjøperne trygghet og er sterkt anbefalt. Vi hjelper deg med å bestille e-takst og annen dokumentasjon.' },
+];
+
+const brokers = team.filter((p) => /Partner|Daglig/.test(p.title)).slice(0, 4);
+---
+<Base title="Selge bolig | EIE Majorstuen & St. Hanshaugen" current="/selge-bolig">
+  <!-- HERO -->
+  <section class="phero s-dark">
+    <div class="wrap phero__in">
+      <div class="phero__copy">
+        <nav class="crumbs" aria-label="Brødsmuler" data-reveal><a href="/">Majorstuen & St. Hanshaugen</a><span>/</span><span>Selge bolig</span></nav>
+        <h1 class="h1" data-reveal style="--d:.06s">Skal du selge bolig? Vi sørger for et <em>optimalt</em> salgsresultat.</h1>
+        <p class="lead" data-reveal style="--d:.12s">Premium rådgivning og løsninger skreddersydd for deg og din bolig – fra første befaring til overtakelse.</p>
+        <div class="phero__ctas" data-reveal style="--d:.18s">
+          <a href="#verdivurdering" class="btn">Bestill verdivurdering<Fragment set:html={arrow} /></a>
+          <a href={office.booking} class="btn btn--ghost" target="_blank" rel="noopener">Book megler direkte</a>
+        </div>
+      </div>
+      <div class="phero__img" data-reveal style="--d:.1s">
+        <img src="/img/photo/eie-pose.webp" alt="Kvinne med EIE-pose på vei hjem" fetchpriority="high" />
+      </div>
+    </div>
+    <Isotype class="watermark phero__wm" />
+  </section>
+
+  <!-- SUB NAV -->
+  <nav class="subnav" aria-label="På denne siden">
+    <div class="wrap subnav__in">
+      <a href="#salgsprosessen" data-spy>Salgsprosessen</a>
+      <a href="#boligverdi" data-spy>Boligverdi</a>
+      <a href="#klargjoring" data-spy>Klargjøring</a>
+      <a href="#sporsmal" data-spy>Spørsmål og svar</a>
+      <a href="#verdivurdering" class="subnav__cta" data-spy>Bestill verdivurdering</a>
+    </div>
+  </nav>
+
+  <!-- PROCESS -->
+  <section class="section s-white" id="salgsprosessen">
+    <div class="wrap proc">
+      <div class="proc__aside">
+        <div class="proc__sticky">
+          <span class="overline" data-reveal><Isotype />Salgsprosessen</span>
+          <h2 class="h2" data-reveal style="--d:.06s">Seks steg. Én megler som følger deg hele veien.</h2>
+          <p class="muted" data-reveal style="--d:.12s">Vi hjelper deg med hele prosessen – fra befaring, verdivurdering og e-takst til markedsføring og salg.</p>
+          <div class="proc__meter" aria-hidden="true"><span id="meter"></span></div>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline">
+        {process.map((p, i) => (
+          <li class="tl" data-reveal>
+            <span class="tl__n">{String(i + 1).padStart(2, '0')}</span>
+            <div class="tl__body">
+              <span class="tl__tag">{p.tag}</span>
+              <h3 class="h3">{p.t}</h3>
+              <p>{p.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- BOLIGVERDI -->
+  <section class="section s-pattern" id="boligverdi">
+    <div class="wrap">
+      <div class="bv__head">
+        <span class="overline" data-reveal><Isotype />Boligverdi</span>
+        <h2 class="h2" data-reveal style="--d:.06s">Vit hva boligen din er <em>verdt</em>.</h2>
+      </div>
+      <ul class="bv">
+        {value.map((v, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <a class="bv__card" href={v.href} target={v.href ? '_blank' : undefined} rel={v.href ? 'noopener' : undefined}>
+              <Isotype class="bv__mark" />
+              <h3>{v.k}</h3>
+              <p>{v.d}</p>
+              {v.href && <span class="bv__go">Gå til meglerbooking<Fragment set:html={arrow} /></span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREP -->
+  <section class="section s-light" id="klargjoring">
+    <div class="wrap">
+      <div class="prep__head">
+        <div>
+          <span class="overline" data-reveal><Isotype />Klargjøring</span>
+          <h2 class="h2" data-reveal style="--d:.06s">Små grep, stor forskjell.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.12s">Megleren din gir deg konkrete råd tilpasset din bolig. Her er tre ting vi alltid ser på.</p>
+      </div>
+      <div class="prep">
+        {prep.map((p, i) => (
+          <article class="prep__card" data-reveal style={`--d:${i * 0.08}s`}>
+            <div class="prep__img"><img src={p.img} alt="" loading="lazy" /></div>
+            <h3 class="h3">{p.t}</h3>
+            <p class="muted">{p.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY + BROKERS -->
+  <section class="section s-dark why">
+    <div class="wrap why__in">
+      <div>
+        <span class="overline" data-reveal><Isotype />Hvorfor EIE</span>
+        <h2 class="h2" data-reveal style="--d:.06s">Bransjens <em>høyeste</em> faglige krav.</h2>
+        <p class="lead" data-reveal style="--d:.12s">Som en del av EIE-kjeden, en av Norges største eiendomsmeglerkjeder, får du tryggheten av å ha et bredt nettverk og inngående lokalkunnskap i ryggen.</p>
+        <a href="/meglere" class="link-arrow" data-reveal>Møt alle meglerne<Fragment set:html={arrow} /></a>
+      </div>
+      <ul class="why__team">
+        {brokers.map((p, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <img src={`/img/team/${p.slug}.webp`} alt={p.name} loading="lazy" />
+            <span><strong>{p.name}</strong>{p.title.replace(' | ', ' / ')}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section s-white" id="sporsmal">
+    <div class="wrap faq">
+      <div>
+        <span class="overline" data-reveal><Isotype />Spørsmål og svar</span>
+        <h2 class="h2" data-reveal style="--d:.06s">Det mange lurer på.</h2>
+      </div>
+      <div class="faq__list" data-reveal style="--d:.1s">
+        {faq.map((f, i) => (
+          <details class="qa" open={i === 0}>
+            <summary><span>{f.q}</span><span class="plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDIVURDERING FORM -->
+  <section class="section s-light vv" id="verdivurdering">
+    <Isotype class="watermark vv__wm" />
+    <div class="wrap vv__in">
+      <div class="vv__copy">
+        <span class="overline" data-reveal><Isotype />Bestill verdivurdering</span>
+        <h2 class="h2" data-reveal style="--d:.06s">Få kvalifisert boligverdi.</h2>
+        <p class="lead" data-reveal style="--d:.12s">Vi kan komme på befaring av din bolig og tilbyr verdivurdering i forbindelse med boligsalg. Det tar under ett minutt å bestille.</p>
+        <ul class="vv__list" data-reveal style="--d:.18s">
+          <li><Isotype />Uforpliktende og tilpasset din bolig</li>
+          <li><Isotype />En lokal megler tar kontakt med deg</li>
+          <li><Isotype />Eller ring oss direkte på <a href={office.phoneHref}>{office.phone}</a></li>
+        </ul>
+      </div>
+
+      <form class="wiz" id="wiz" novalidate data-reveal style="--d:.1s">
+        <ol class="wiz__steps" aria-hidden="true">
+          <li class="on"><span>1</span>Boligen</li>
+          <li><span>2</span>Tidspunkt</li>
+          <li><span>3</span>Kontakt</li>
+        </ol>
+        <div class="wiz__bar"><span id="wizbar"></span></div>
+
+        <fieldset class="wiz__pane" data-step="0">
+          <legend class="h3">Hvor ligger boligen?</legend>
+          <div class="field"><label for="w-adr">Adresse</label><input id="w-adr" required placeholder="F.eks. Hegdehaugsveien 24" autocomplete="street-address" /><span class="err">Fyll inn adressen</span></div>
+          <div class="field"><label for="w-zip">Postnummer</label><input id="w-zip" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0352" /><span class="err">Fyll inn et gyldig postnummer (4 siffer)</span></div>
+          <p class="wiz__lbl">Boligtype</p>
+          <div class="chips" role="radiogroup" aria-label="Boligtype">
+            {['Leilighet', 'Rekkehus', 'Enebolig', 'Tomannsbolig', 'Annet'].map((t, i) => (
+              <label class="chip"><input type="radio" name="type" value={t} checked={i === 0} /><span>{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz__pane" data-step="1" hidden>
+          <legend class="h3">Når ønsker du å selge?</legend>
+          <div class="chips chips--col" role="radiogroup" aria-label="Tidspunkt">
+            {['Så snart som mulig', 'Innen 3 måneder', 'Innen 6–12 måneder', 'Jeg vil bare vite verdien'].map((t, i) => (
+              <label class="chip chip--row"><input type="radio" name="when" value={t} checked={i === 0} /><span>{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz__pane" data-step="2" hidden>
+          <legend class="h3">Hvem skal vi kontakte?</legend>
+          <div class="wiz__grid">
+            <div class="field"><label for="w-name">Navn</label><input id="w-name" required autocomplete="name" /><span class="err">Fyll inn navn</span></div>
+            <div class="field"><label for="w-tel">Telefon</label><input id="w-tel" type="tel" required pattern="[0-9 +]{8,}" autocomplete="tel" /><span class="err">Fyll inn et gyldig telefonnummer</span></div>
+          </div>
+          <div class="field"><label for="w-em">E-post</label><input id="w-em" type="email" required autocomplete="email" /><span class="err">Ugyldig e-postadresse</span></div>
+          <label class="check"><input type="checkbox" id="w-ok" required /> <span>Jeg godtar vilkår for oppbevaring og behandling av <a>persondata</a>. *</span></label>
+        </fieldset>
+
+        <div class="wiz__nav">
+          <button type="button" class="btn btn--outline-dark" id="wizBack" hidden>Tilbake</button>
+          <button type="submit" class="btn btn--dark" id="wizNext">Neste<Fragment set:html={arrow} /></button>
+        </div>
+
+        <div class="wiz__done" hidden>
+          <Isotype />
+          <p class="h3">Takk! Bestillingen er mottatt.</p>
+          <p>En megler fra {office.name} kontakter deg for å avtale befaring.</p>
+          <a href="/meglere" class="link-arrow">Bli kjent med meglerne<Fragment set:html={arrow} /></a>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .phero { position: relative; overflow: hidden; }
+  .phero__in { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 96px); align-items: end; padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px); position: relative; z-index: 1; }
+  .crumbs { display: flex; gap: 10px; font-size: 14px; color: var(--muted-dark); margin-bottom: 28px; }
+  .crumbs a { color: var(--rose); transition: color .3s; } .crumbs a:hover { color: var(--white); }
+  .phero .h1 { max-width: 15ch; margin-bottom: 24px; }
+  .phero .lead { max-width: 46ch; margin: 0 0 36px; }
+  .phero__ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .phero__img { aspect-ratio: 4/5; overflow: hidden; max-height: 640px; }
+  .phero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+  .phero__wm { width: 560px; height: 516px; right: -180px; bottom: -240px; }
+
+  .subnav { position: sticky; top: 76px; z-index: 30; background: var(--white); border-bottom: 1px solid var(--line-light); }
+  .subnav__in { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .subnav a { position: relative; padding: 20px 14px; font-size: 15px; color: var(--muted-light); white-space: nowrap; transition: color .3s; }
+  .subnav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--dark); transform: scaleX(0); transition: transform .4s var(--ease); }
+  .subnav a:hover, .subnav a.on { color: var(--dark); }
+  .subnav a.on::after { transform: scaleX(1); }
+  .subnav .subnav__cta { margin-left: auto; color: var(--dark); font-weight: 500; }
+  .subnav .subnav__cta::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); margin-right: 10px; vertical-align: middle; }
+
+  .proc { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 7vw, 120px); }
+  .proc__sticky { position: sticky; top: 180px; }
+  .proc__sticky .h2 { margin: 20px 0 20px; }
+  .proc__meter { height: 2px; background: var(--line-light); margin-top: 40px; max-width: 320px; }
+  .proc__meter span { display: block; height: 100%; width: 0; background: var(--terracotta); transition: width .2s linear; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .tl { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 36px 0; border-top: 1px solid var(--line-light); }
+  .tl:last-child { border-bottom: 1px solid var(--line-light); }
+  .tl__n { font-family: var(--serif); font-size: 44px; line-height: 1; color: rgba(10,17,25,.22); transition: color .5s var(--ease); }
+  .tl.active .tl__n { color: var(--terracotta); }
+  .tl__tag { display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-light); margin-bottom: 8px; }
+  .tl .h3 { margin-bottom: 10px; }
+  .tl p { margin: 0; color: #3b4249; max-width: 52ch; }
+
+  .bv__head { margin-bottom: 56px; }
+  .bv__head .h2 { margin-top: 20px; }
+  .bv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .bv__card { display: grid; align-content: start; gap: 10px; height: 100%; padding: 32px 28px 36px; background: rgba(10,17,25,.82); border: 1px solid var(--line-dark); transition: background .5s var(--ease), border-color .5s, transform .5s var(--ease); }
+  .bv__mark { width: 24px; height: 22px; color: var(--rose); margin-bottom: 20px; transition: transform .6s var(--ease); }
+  .bv__card h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 0; }
+  .bv__card p { margin: 0; color: #c7c9cb; font-size: 15.5px; }
+  .bv__go { display: inline-flex; align-items: center; gap: 8px; color: var(--rose); margin-top: 12px; font-weight: 500; }
+  .bv__card:hover { background: var(--dark); border-color: var(--rose); transform: translateY(-4px); }
+  .bv__card:hover .bv__mark { transform: scaleX(-1); }
+
+  .prep__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  .prep__head .h2 { margin-top: 20px; }
+  .prep__head .lead { margin: 0; max-width: 44ch; }
+  .prep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .prep__img { aspect-ratio: 4/3; overflow: hidden; margin-bottom: 22px; }
+  .prep__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .prep__card:hover .prep__img img { transform: scale(1.05); }
+  .prep__card .h3 { margin-bottom: 8px; }
+  .prep__card p { margin: 0; }
+
+  .why__in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 112px); align-items: center; }
+  .why .h2 { margin: 20px 0 24px; }
+  .why .lead { margin: 0 0 32px; max-width: 46ch; }
+  .why__team { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .why__team li { position: relative; }
+  .why__team img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 22%; }
+  .why__team span { display: block; padding: 14px 0 0; font-size: 14px; color: var(--muted-dark); }
+  .why__team strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 21px; color: var(--white); }
+
+  .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 112px); }
+  .faq .h2 { margin-top: 20px; }
+  .qa { border-top: 1px solid var(--line-light); }
+  .qa:last-child { border-bottom: 1px solid var(--line-light); }
+  .qa summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; cursor: pointer; font-family: var(--serif); font-size: clamp(21px, 1.8vw, 26px); transition: color .3s; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary:hover { color: var(--terracotta); }
+  .qa p { margin: 0 0 28px; color: #3b4249; max-width: 60ch; }
+  .plus { width: 16px; height: 16px; position: relative; flex: none; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .35s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .qa[open] .plus::after { transform: rotate(0); }
+
+  .vv { position: relative; }
+  .vv__wm { width: 620px; height: 571px; left: -200px; bottom: -220px; }
+  .vv__in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 112px); position: relative; z-index: 1; align-items: start; }
+  .vv__copy .h2 { margin: 20px 0 20px; }
+  .vv__copy .lead { margin: 0 0 32px; }
+  .vv__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .vv__list li { display: flex; gap: 14px; align-items: center; }
+  .vv__list svg { width: 15px; height: 14px; color: var(--terracotta); flex: none; }
+  .vv__list a { text-decoration: underline; text-underline-offset: 4px; }
+
+  .wiz { background: var(--white); padding: clamp(28px, 4vw, 48px); position: relative; min-height: 560px; display: flex; flex-direction: column; }
+  .wiz__steps { list-style: none; padding: 0; margin: 0 0 16px; display: flex; gap: 28px; font-size: 14px; color: var(--muted-light); }
+  .wiz__steps li { display: flex; align-items: center; gap: 10px; transition: color .3s; }
+  .wiz__steps span { width: 26px; height: 26px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 12px; transition: background .3s, color .3s, border-color .3s; }
+  .wiz__steps li.on { color: var(--dark); }
+  .wiz__steps li.on span { background: var(--dark); color: var(--white); border-color: var(--dark); }
+  .wiz__steps li.done span { background: var(--rose); border-color: var(--rose); color: var(--dark); }
+  .wiz__bar { height: 2px; background: var(--line-light); margin-bottom: 36px; }
+  .wiz__bar span { display: block; height: 100%; width: 33.33%; background: var(--terracotta); transition: width .6s var(--ease); }
+  .wiz__pane { border: 0; margin: 0; padding: 0; display: grid; gap: 20px; flex: 1; align-content: start; }
+  .wiz__pane:not([hidden]) { animation: paneIn .5s var(--ease); }
+  @keyframes paneIn { from { opacity: 0; transform: translateX(16px); } }
+  .wiz__pane legend { padding: 0; margin-bottom: 8px; }
+  .wiz__lbl { margin: 4px 0 -8px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .wiz__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips--col { display: grid; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; height: 46px; padding: 0 18px; border: 1px solid rgba(10,17,25,.25); cursor: pointer; transition: background .3s, border-color .3s, color .3s; }
+  .chip--row span { display: flex; height: 58px; width: 100%; justify-content: space-between; }
+  .chip--row span::after { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor; transition: box-shadow .3s, background .3s; }
+  .chip span:hover { border-color: var(--dark); }
+  .chip input:checked + span { background: var(--dark); color: var(--white); border-color: var(--dark); }
+  .chip--row input:checked + span::after { background: var(--rose); border-color: var(--rose); box-shadow: inset 0 0 0 3px var(--dark); }
+  .chip input:focus-visible + span { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+  .wiz__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; }
+  .wiz__nav #wizNext { margin-left: auto; }
+  .wiz__done { position: absolute; inset: 0; background: var(--white); display: grid; place-content: center; justify-items: center; text-align: center; gap: 12px; padding: 40px; }
+  .wiz__done:not([hidden]) { animation: paneIn .5s var(--ease); }
+  .wiz__done svg { width: 44px; height: 41px; color: var(--terracotta); margin-bottom: 8px; }
+  .wiz__done p { margin: 0; max-width: 38ch; }
+  .check.invalid span { color: #b23a1b; }
+
+  @media (max-width: 1040px) {
+    .phero__in, .proc, .why__in, .faq, .vv__in, .prep__head { grid-template-columns: 1fr; }
+    .phero__img { max-width: 560px; }
+    .proc__sticky { position: static; }
+    .bv { grid-template-columns: 1fr 1fr; }
+    .prep { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .bv { grid-template-columns: 1fr; }
+    .tl { grid-template-columns: 56px 1fr; gap: 12px; }
+    .tl__n { font-size: 34px; }
+    .wiz__grid { grid-template-columns: 1fr; }
+    .wiz__steps { gap: 16px; font-size: 13px; }
+    .subnav { top: 76px; }
+  }
+</style>
+
+<script>
+  // Scroll spy for sub-navigation
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+  const secs = links.map((l) => document.querySelector<HTMLElement>(l.getAttribute('href')!)!);
+  const spy = new IntersectionObserver(
+    (es) => es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+    }),
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  secs.forEach((s) => s && spy.observe(s));
+
+  // Timeline progress
+  const tl = document.getElementById('timeline')!;
+  const items = [...tl.querySelectorAll<HTMLElement>('.tl')];
+  const meter = document.getElementById('meter')!;
+  const onScroll = () => {
+    const r = tl.getBoundingClientRect();
+    const mid = window.innerHeight * 0.55;
+    const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    meter.style.width = p * 100 + '%';
+    items.forEach((it) => it.classList.toggle('active', it.getBoundingClientRect().top < mid));
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Multi-step valuation form
+  const form = document.getElementById('wiz') as HTMLFormElement;
+  const panes = [...form.querySelectorAll<HTMLFieldSetElement>('.wiz__pane')];
+  const stepEls = [...form.querySelectorAll<HTMLLIElement>('.wiz__steps li')];
+  const bar = document.getElementById('wizbar')!;
+  const back = document.getElementById('wizBack') as HTMLButtonElement;
+  const next = document.getElementById('wizNext') as HTMLButtonElement;
+  let step = 0;
+
+  const validate = (inp: HTMLInputElement) => {
+    const ok = inp.checkValidity() && inp.value.trim() !== '';
+    inp.parentElement!.classList.toggle('invalid', !ok);
+    inp.parentElement!.classList.toggle('valid', ok);
+    return ok;
+  };
+  form.querySelectorAll<HTMLInputElement>('.field input').forEach((inp) => {
+    inp.addEventListener('blur', () => inp.value && validate(inp));
+    inp.addEventListener('input', () => inp.parentElement!.classList.contains('invalid') && validate(inp));
+  });
+
+  const render = () => {
+    panes.forEach((p, i) => (p.hidden = i !== step));
+    stepEls.forEach((s, i) => { s.classList.toggle('on', i === step); s.classList.toggle('done', i < step); });
+    bar.style.width = ((step + 1) / panes.length) * 100 + '%';
+    back.hidden = step === 0;
+    next.firstChild!.textContent = step === panes.length - 1 ? 'Send bestilling' : 'Neste';
+  };
+
+  back.addEventListener('click', () => { step = Math.max(0, step - 1); render(); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inputs = [...panes[step].querySelectorAll<HTMLInputElement>('.field input')];
+    const ok = inputs.map(validate).every(Boolean);
+    let chkOk = true;
+    const chk = panes[step].querySelector<HTMLInputElement>('#w-ok');
+    if (chk) { chkOk = chk.checked; chk.closest('.check')!.classList.toggle('invalid', !chkOk); }
+    if (!ok || !chkOk) { panes[step].querySelector<HTMLElement>('.invalid input, .check.invalid input')?.focus(); return; }
+    if (step < panes.length - 1) { step++; render(); panes[step].querySelector<HTMLElement>('input')?.focus({ preventScroll: true }); }
+    else form.querySelector<HTMLElement>('.wiz__done')!.hidden = false;
+  });
+  render();
+</script>

@@ -1,0 +1,64 @@
+---
+const { id = 'kontaktskjema', submit = 'Send melding' } = Astro.props;
+---
+<form class="cf" id={id} novalidate>
+  <div class="cf__grid">
+    <div class="field"><label for={`${id}-fn`}>Fornavn</label><input id={`${id}-fn`} name="fn" autocomplete="given-name" required /><span class="err">Fyll inn fornavn</span></div>
+    <div class="field"><label for={`${id}-ln`}>Etternavn</label><input id={`${id}-ln`} name="ln" autocomplete="family-name" required /><span class="err">Fyll inn etternavn</span></div>
+    <div class="field"><label for={`${id}-em`}>E-post</label><input id={`${id}-em`} name="em" type="email" autocomplete="email" required /><span class="err">Ugyldig e-postadresse</span></div>
+    <div class="field"><label for={`${id}-ph`}>Telefon</label><input id={`${id}-ph`} name="ph" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +]{8,}" /><span class="err">Fyll inn et gyldig telefonnummer</span></div>
+    <div class="field cf__full"><label for={`${id}-msg`}>Melding</label><textarea id={`${id}-msg`} name="msg" placeholder="Hva kan vi hjelpe deg med?"></textarea></div>
+  </div>
+  <label class="check"><input type="checkbox" required /> <span>Jeg godtar vilkår for oppbevaring og behandling av <a>persondata</a>. *</span></label>
+  <div class="cf__foot">
+    <button type="submit" class="btn btn--dark">{submit}<svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5" /></svg></button>
+    <span class="cf__note">Vi svarer normalt innen én arbeidsdag.</span>
+  </div>
+  <div class="cf__done" hidden>
+    <svg viewBox="0 0 38 35"><path fill="currentColor" d="M0 0h37.8v4.6H21.4v10.1h11.4v4.4H21.4v11.1h16.4V35H0v-4.8h16.4V19.1H5v-4.4h11.4V4.6H0V0Z" /></svg>
+    <p class="h3">Takk for henvendelsen!</p>
+    <p>En av våre meglere tar kontakt med deg så snart som mulig.</p>
+  </div>
+</form>
+
+<style>
+  .cf { position: relative; }
+  .cf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .cf__full { grid-column: 1 / -1; }
+  .cf__foot { display: flex; align-items: center; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+  .cf__note { font-size: 14px; color: var(--muted-light); }
+  .check.invalid span { color: #b23a1b; }
+  .cf__done { position: absolute; inset: -4px; background: var(--light); display: grid; place-content: center; text-align: center; gap: 10px; }
+  .cf__done:not([hidden]) { animation: fadeUp .6s var(--ease); }
+  .cf__done svg { width: 40px; height: 37px; margin: 0 auto 10px; color: var(--terracotta); }
+  .cf__done p { margin: 0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
+  @media (max-width: 640px) { .cf__grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.cf').forEach((form) => {
+    const fields = [...form.querySelectorAll<HTMLInputElement>('.field input')];
+    const validate = (inp: HTMLInputElement) => {
+      const ok = inp.checkValidity() && inp.value.trim() !== '';
+      inp.parentElement!.classList.toggle('invalid', !ok);
+      inp.parentElement!.classList.toggle('valid', ok);
+      return ok;
+    };
+    fields.forEach((inp) => {
+      inp.addEventListener('blur', () => inp.value && validate(inp));
+      inp.addEventListener('input', () => inp.parentElement!.classList.contains('invalid') && validate(inp));
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const allOk = fields.map(validate).every(Boolean);
+      const chk = form.querySelector<HTMLInputElement>('.check input')!;
+      chk.closest('.check')!.classList.toggle('invalid', !chk.checked);
+      if (!allOk || !chk.checked) {
+        form.querySelector<HTMLElement>('.invalid input, .check.invalid input')?.focus();
+        return;
+      }
+      form.querySelector<HTMLElement>('.cf__done')!.hidden = false;
+    });
+  });
+</script>

@@ -1,0 +1,330 @@
+---
+import Base from '../layouts/Base.astro';
+import Isotype from '../components/Isotype.astro';
+import TeamCard from '../components/TeamCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import team from '../data/team.json';
+import { office } from '../data/nav';
+
+const arrow = `<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg>`;
+const featured = team.filter((p) => /Daglig|Partner|Kontorsjef|Fagansvarlig/.test(p.title));
+
+const steps = [
+  { n: '01', t: 'Befaring', d: 'Vi kommer hjem til deg, ser boligen og blir kjent med dine behov og ønsker.' },
+  { n: '02', t: 'Verdivurdering', d: 'Kvalifisert boligverdi basert på lokalkunnskap og oppdatert markedsdata.' },
+  { n: '03', t: 'E-takst', d: 'Tilstandsrapport og dokumentasjon som gir kjøperne trygghet.' },
+  { n: '04', t: 'Markedsføring', d: 'EIE look digital markedsføring som når de riktige kjøperne.' },
+  { n: '05', t: 'Salg', d: 'Visning, budrunde og kontrakt – vi er med deg helt til overtakelse.' },
+];
+
+const shortcuts = [
+  { k: 'Boligverdi', t: 'Hva er boligen din verdt?', d: 'Vi kommer på befaring og tilbyr verdivurdering i forbindelse med boligsalg.', cta: 'Bestill verdivurdering', href: '/selge-bolig#verdivurdering' },
+  { k: 'Meglerbooking', t: 'Book en megler direkte', d: 'Finn ledig tid i kalenderen og book en av våre meglere – helt uforpliktende.', cta: 'Gå til meglerbooking', href: office.booking, ext: true },
+  { k: 'Kjøpe bolig', t: 'Se våre boliger', d: 'Boliger til salgs fra kontoret på Majorstuen og St. Hanshaugen.', cta: 'Se våre boliger', href: 'https://eie.no/eiendom/til-salgs/filtrering/kontor/eie-majorstuen-st-hanshaugen', ext: true },
+];
+
+const promises = [
+  { t: 'Bransjens høyeste faglige krav', d: 'Vi stiller bransjens høyeste krav til oss selv.' },
+  { t: 'EIE look digital markedsføring', d: 'Boligen din presentert der kjøperne faktisk er.' },
+  { t: 'EIE verdiovervåkning', d: 'Følg med på verdien av boligen din over tid.' },
+  { t: 'Et bredt nettverk i ryggen', d: 'En del av en av Norges største eiendomsmeglerkjeder.' },
+];
+---
+<Base title="EIE Majorstuen & St. Hanshaugen | EIE eiendomsmegling">
+  <!-- HERO -->
+  <section class="hero s-dark">
+    <Isotype class="watermark hero__wm" />
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <span class="overline" data-reveal><Isotype />{office.name}</span>
+        <h1 class="display" data-reveal style="--d:.08s">De lokale ekspertene som kjenner <em>menneskene</em> og markedet.</h1>
+        <p class="lead" data-reveal style="--d:.16s">Hos oss møter du erfarne eiendomsmeglere med solid kunnskap om boligmarkedet – og Premium rådgivning fra befaring til solgt.</p>
+        <div class="hero__ctas" data-reveal style="--d:.24s">
+          <a href="/selge-bolig#verdivurdering" class="btn">Bestill verdivurdering<Fragment set:html={arrow.replace('<svg', '<svg class="arrow"')} /></a>
+          <a href="#kontakt" class="btn btn--ghost">Kontakt oss</a>
+        </div>
+        <dl class="hero__facts" data-reveal style="--d:.32s">
+          <div><dt>Adresse</dt><dd>{office.street}, {office.zip}</dd></div>
+          <div><dt>Telefon</dt><dd><a href={office.phoneHref}>{office.phone}</a></dd></div>
+          <div><dt>E-post</dt><dd><a href={`mailto:${office.email}`}>{office.email}</a></dd></div>
+        </dl>
+      </div>
+      <figure class="hero__media" data-reveal style="--d:.1s">
+        <div class="hero__img"><img src="/img/photo/premium-radgivning.webp" alt="To EIE-meglere foran kontoret med Premium rådgivning på vinduet" fetchpriority="high" /></div>
+        <figcaption><span>Premium rådgivning</span> Løsninger skreddersydd for deg og din bolig.</figcaption>
+      </figure>
+    </div>
+    <div class="marquee" aria-label="Våre nabolag">
+      <div class="marquee__track">
+        {[0, 1].map(() => (
+          <div class="marquee__group" aria-hidden="false">
+            {office.areas.map((a) => (<span class="marquee__item"><Isotype />{a}</span>))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SHORTCUTS -->
+  <section class="s-light section--tight shortcuts">
+    <div class="wrap">
+      <div class="shortcuts__grid">
+        {shortcuts.map((s, i) => (
+          <a href={s.href} class="sc" data-reveal style={`--d:${i * 0.08}s`} target={s.ext ? '_blank' : undefined} rel={s.ext ? 'noopener' : undefined}>
+            <span class="sc__k">{s.k}</span>
+            <span class="sc__t">{s.t}</span>
+            <span class="sc__d">{s.d}</span>
+            <span class="sc__cta">{s.cta}<Fragment set:html={arrow} /></span>
+            <Isotype class="sc__mark" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section s-white about">
+    <div class="wrap about__in">
+      <div class="about__text">
+        <span class="overline" data-reveal><Isotype />Om kontoret</span>
+        <h2 class="h2" data-reveal style="--d:.08s">Lokalkunnskap kombinert med lang erfaring – for best mulig resultat.</h2>
+        <div class="about__body" data-reveal style="--d:.16s">
+          <p>Vi tilbyr meglertjenester av høy kvalitet i Majorstuen, Frogner, Homansbyen, Fagerborg, St. Hanshaugen, Adamstuen, Alexander Kiellands plass og Fredensborg.</p>
+          <p>Vi hjelper deg med hele prosessen – fra befaring, verdivurdering og e-takst til markedsføring og salg. Som en del av EIE-kjeden, en av Norges største eiendomsmeglerkjeder, får du tryggheten av å ha et bredt nettverk og inngående lokalkunnskap i ryggen.</p>
+        </div>
+        <dl class="about__facts" data-reveal style="--d:.24s">
+          <div><dt>{team.length}</dt><dd>medarbeidere på kontoret</dd></div>
+          <div><dt>{office.areas.length}</dt><dd>nabolag vi kjenner inngående</dd></div>
+        </dl>
+      </div>
+      <div class="about__media">
+        <img class="about__a" src="/img/photo/stue-peis.webp" alt="Lys stue med peis" loading="lazy" data-reveal />
+        <img class="about__b" src="/img/photo/kjokken-par.webp" alt="Par som lager mat på kjøkkenet" loading="lazy" data-reveal style="--d:.15s" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section s-pattern process">
+    <div class="wrap">
+      <div class="process__head">
+        <div>
+          <span class="overline" data-reveal><Isotype />Hele prosessen</span>
+          <h2 class="h2" data-reveal style="--d:.08s">Fra befaring til <em>solgt</em>.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.16s">Med Premium rådgivning og løsninger skreddersydd for deg og din bolig, sørger vi for at du oppnår et optimalt salgsresultat.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="step__n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="process__cta" data-reveal>
+        <a href="/selge-bolig#salgsprosessen" class="btn">Les om salgsprosessen<Fragment set:html={arrow.replace('<svg', '<svg class="arrow"')} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section s-dark team">
+    <div class="wrap">
+      <div class="team__head">
+        <div>
+          <span class="overline" data-reveal><Isotype />Våre meglere</span>
+          <h2 class="h2" data-reveal style="--d:.08s">Møt menneskene bak <em>salget</em>.</h2>
+        </div>
+        <div class="team__nav" data-reveal>
+          <a href="/meglere" class="link-arrow">Se alle {team.length} medarbeidere<Fragment set:html={arrow} /></a>
+          <div class="team__arrows">
+            <button class="tbtn" data-dir="-1" aria-label="Forrige"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 10H4M9 5l-5 5 5 5" /></svg></button>
+            <button class="tbtn" data-dir="1" aria-label="Neste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="team__rail" id="rail">
+      {featured.map((p) => <div class="team__slide"><TeamCard p={p} /></div>)}
+      <a href="/meglere" class="team__slide team__all">
+        <Isotype />
+        <span class="h3">Se hele teamet</span>
+        <span class="muted">{team.length} medarbeidere</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SELL -->
+  <section class="section s-light sell">
+    <Isotype class="watermark sell__wm" />
+    <div class="wrap sell__in">
+      <div class="sell__img" data-reveal><img src="/img/photo/eie-skilt.webp" alt="EIE-megler setter ut salgsskilt" loading="lazy" /></div>
+      <div class="sell__text">
+        <span class="overline" data-reveal><Isotype />Selge bolig</span>
+        <h2 class="h2" data-reveal style="--d:.08s">Skal du selge bolig?</h2>
+        <p class="lead" data-reveal style="--d:.12s">Vi kombinerer lokalkunnskap med lang erfaring for å sikre best mulig resultat ved salg av bolig.</p>
+        <ul class="promises">
+          {promises.map((p, i) => (
+            <li data-reveal style={`--d:${0.14 + i * 0.06}s`}>
+              <Isotype />
+              <div><strong>{p.t}</strong><span>{p.d}</span></div>
+            </li>
+          ))}
+        </ul>
+        <a href="/selge-bolig" class="btn btn--dark" data-reveal>Slik selger du med EIE<Fragment set:html={arrow.replace('<svg', '<svg class="arrow"')} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section s-white contact" id="kontakt">
+        <div class="wrap contact__in">
+      <div class="contact__info">
+        <span class="overline" data-reveal><Isotype />Kontakt oss</span>
+        <h2 class="h2" data-reveal style="--d:.08s">Uansett hva du lurer på, svarer vi deg gjerne.</h2>
+        <p class="lead" data-reveal style="--d:.12s">Kontakt oss i dag for en uforpliktende prat – enten du ønsker å selge, få en verdivurdering eller er på jakt etter drømmeboligen.</p>
+        <ul class="cinfo" data-reveal style="--d:.18s">
+          <li><span>Besøk</span><strong>{office.street}<br />{office.zip}</strong></li>
+          <li><span>Ring</span><a href={office.phoneHref}>{office.phone}</a></li>
+          <li><span>Skriv</span><a href={`mailto:${office.email}`}>{office.email}</a></li>
+        </ul>
+      </div>
+      <div class="contact__form" data-reveal style="--d:.1s">
+        <Isotype class="form__wm" />
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { position: relative; overflow: hidden; }
+  .hero__wm { width: 620px; height: 571px; right: -150px; top: 60px; opacity: .05; }
+  .hero__in { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(40px, 6vw, 96px); align-items: center; padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 96px); position: relative; z-index: 1; }
+  .hero__copy .display { margin: 22px 0 26px; max-width: 13ch; }
+  .hero__copy .lead { max-width: 44ch; margin: 0 0 36px; }
+  .hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero__facts { display: grid; grid-template-columns: repeat(3, auto); gap: 32px; margin: 56px 0 0; padding-top: 28px; border-top: 1px solid var(--line-dark); justify-content: start; }
+  .hero__facts dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 4px; }
+  .hero__facts dd { margin: 0; font-size: 15.5px; }
+  .hero__facts a { transition: color .3s; } .hero__facts a:hover { color: var(--rose); }
+  .hero__media { margin: 0; }
+  .hero__img { aspect-ratio: 4/5; overflow: hidden; }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
+  .hero__media figcaption { display: flex; gap: 14px; padding-top: 16px; font-size: 14px; color: var(--muted-dark); }
+  .hero__media figcaption span { color: var(--rose); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; padding-top: 2px; white-space: nowrap; }
+  .marquee__group { display: flex; }
+
+  /* SHORTCUTS */
+  .shortcuts__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sc { position: relative; overflow: hidden; display: grid; gap: 10px; align-content: start; padding: 32px 32px 36px; background: var(--white); min-height: 280px; transition: background .5s var(--ease), color .5s var(--ease), transform .5s var(--ease); }
+  .sc__k { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-light); transition: color .5s; }
+  .sc__t { font-family: var(--serif); font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; margin-top: 8px; }
+  .sc__d { color: #3b4249; font-size: 16px; max-width: 34ch; transition: color .5s; }
+  .sc__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 500; }
+  .sc__cta :global(svg) { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+  .sc__mark { position: absolute; right: -24px; bottom: -28px; width: 140px; height: 130px; color: var(--dark); opacity: .04; transition: opacity .5s, color .5s, transform .8s var(--ease); }
+  .sc:hover { background: var(--dark); color: var(--white); transform: translateY(-4px); }
+  .sc:hover .sc__k { color: var(--rose); }
+  .sc:hover .sc__d { color: var(--muted-dark); }
+  .sc:hover .sc__cta :global(svg) { transform: translateX(5px); }
+  .sc:hover .sc__mark { color: var(--rose); opacity: .14; transform: scaleX(-1); }
+
+  /* ABOUT */
+  .about__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .about__text .h2 { margin: 20px 0 28px; }
+  .about__body { color: #2b3138; max-width: 52ch; }
+  .about__body p { margin: 0 0 16px; }
+  .about__facts { display: flex; gap: 56px; margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line-light); }
+  .about__facts dt { font-family: var(--serif); font-size: 64px; line-height: 1; }
+  .about__facts dd { margin: 8px 0 0; color: var(--muted-light); font-size: 15px; }
+  .about__media { position: relative; padding-bottom: 18%; }
+  .about__a { width: 86%; aspect-ratio: 4/5; object-fit: cover; object-position: 30% 50%; }
+  .about__b { position: absolute; right: 0; bottom: 0; width: 52%; aspect-ratio: 1; object-fit: cover; object-position: 70% 50%; border: 10px solid var(--white); }
+
+  /* PROCESS */
+  .process__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 64px; }
+  .process__head .h2 { margin-top: 20px; }
+  .process__head .lead { margin: 0; max-width: 46ch; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,.2); }
+  .step { padding: 28px 24px 36px 0; position: relative; }
+  .step::before { content: ''; position: absolute; top: -1px; left: 0; height: 1px; width: 0; background: var(--rose); transition: width .7s var(--ease); }
+  .step:hover::before { width: calc(100% - 24px); }
+  .step__n { font-family: var(--serif); font-size: 15px; color: var(--rose); }
+  .step h3 { font-family: var(--serif); font-weight: 500; font-size: 27px; margin: 28px 0 10px; }
+  .step p { margin: 0; color: #c7c9cb; font-size: 15.5px; }
+  .process__cta { margin-top: 48px; }
+
+  /* TEAM */
+  .team__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
+  .team__head .h2 { margin-top: 20px; }
+  .team__nav { display: flex; align-items: center; gap: 32px; }
+  .team__arrows { display: flex; gap: 8px; }
+  .tbtn { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--line-dark); transition: background .3s, border-color .3s, color .3s; }
+  .tbtn:hover { background: var(--rose); border-color: var(--rose); color: var(--dark); }
+  .tbtn svg { width: 20px; height: 20px; }
+  .team__rail { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 23vw, 320px); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); padding-bottom: 8px; scrollbar-width: none; }
+  .team__rail::-webkit-scrollbar { display: none; }
+  .team__slide { scroll-snap-align: start; }
+  .team__all { display: grid; place-content: center; text-align: center; gap: 10px; background: var(--medium); border: 1px solid var(--line-dark); transition: background .4s var(--ease); }
+  .team__all svg { width: 46px; height: 42px; margin: 0 auto 12px; color: var(--rose); transition: transform .6s var(--ease); }
+  .team__all:hover { background: var(--rose); color: var(--dark); }
+  .team__all:hover svg { color: var(--dark); transform: scaleX(-1); }
+  .team__all:hover .muted { color: var(--dark); }
+
+  /* SELL */
+  .sell__wm { width: 520px; height: 479px; right: -170px; bottom: -190px; }
+  .sell__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 112px); align-items: center; position: relative; z-index: 1; }
+  .sell__img { aspect-ratio: 4/5; overflow: hidden; }
+  .sell__img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+  .sell__text .h2 { margin: 20px 0 20px; }
+  .sell__text .lead { margin: 0 0 32px; max-width: 46ch; }
+  .promises { list-style: none; padding: 0; margin: 0 0 40px; border-top: 1px solid var(--line-light); }
+  .promises li { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line-light); }
+  .promises svg { width: 16px; height: 15px; flex: none; margin-top: 5px; color: var(--terracotta); }
+  .promises strong { display: block; font-weight: 500; }
+  .promises span { color: var(--muted-light); font-size: 15.5px; }
+
+  /* CONTACT */
+    .contact__in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 112px); position: relative; z-index: 1; }
+  .contact__info .h2 { margin: 20px 0 20px; }
+  .contact__info .lead { margin: 0 0 40px; }
+  .cinfo { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line-light); }
+  .cinfo li { display: grid; grid-template-columns: 90px 1fr; padding: 18px 0; border-bottom: 1px solid var(--line-light); }
+  .cinfo span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-light); padding-top: 4px; }
+  .cinfo strong { font-weight: 400; }
+  .cinfo a { font-family: var(--serif); font-size: 24px; transition: color .3s; }
+  .cinfo a:hover { color: var(--terracotta); }
+  .contact__form { background: var(--light); padding: clamp(28px, 4vw, 48px); position: relative; overflow: hidden; }
+  .contact__form :global(.cf) { position: relative; z-index: 1; }
+  .form__wm { position: absolute; right: -60px; bottom: -70px; width: 300px; height: 276px; color: var(--rose); opacity: .45; }
+
+  @media (max-width: 1040px) {
+    .hero__in, .about__in, .sell__in, .contact__in, .process__head { grid-template-columns: 1fr; }
+    .hero__media { max-width: 560px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .shortcuts__grid { grid-template-columns: 1fr; }
+    .sc { min-height: 0; }
+  }
+  @media (max-width: 640px) {
+    .hero__facts { grid-template-columns: 1fr; gap: 16px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { padding-right: 0; }
+    .about__facts { gap: 32px; }
+    .about__facts dt { font-size: 48px; }
+    .team__nav { width: 100%; justify-content: space-between; }
+  }
+</style>
+
+<script>
+  const rail = document.getElementById('rail')!;
+  document.querySelectorAll<HTMLButtonElement>('.tbtn').forEach((b) =>
+    b.addEventListener('click', () => {
+      const card = rail.querySelector<HTMLElement>('.team__slide')!;
+      rail.scrollBy({ left: Number(b.dataset.dir) * (card.offsetWidth + 20) * 2, behavior: 'smooth' });
+    })
+  );
+</script>
